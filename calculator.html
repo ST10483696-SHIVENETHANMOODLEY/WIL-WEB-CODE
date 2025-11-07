@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculate Fees - Empowering Nations</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        /* Additional calculator-specific styles */
+        .calculator-notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 16px 20px;
+            border-radius: 8px;
+            color: white;
+            font-weight: 500;
+            z-index: 1000;
+            animation: slideIn 0.3s ease, slideOut 0.3s ease 2.7s;
+            max-width: 300px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        .calculator-notification-success {
+            background: var(--color-dark-green);
+            border-left: 4px solid #059669;
+        }
+
+        .calculator-notification-error {
+            background: #dc2626;
+            border-left: 4px solid #b91c1c;
+        }
+
+        .calculator-notification-info {
+            background: var(--color-dark-blue);
+            border-left: 4px solid #1e40af;
+        }
+
+        @keyframes slideIn {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        @keyframes slideOut {
+            from { transform: translateX(0); opacity: 1; }
+            to { transform: translateX(100%); opacity: 0; }
+        }
+
+        .quantity-btn {
+            cursor: pointer;
+            user-select: none;
+            transition: all 0.2s ease;
+            border: none;
+            font-weight: bold;
+            background: #f3f4f6;
+        }
+
+        .quantity-btn:hover {
+            background-color: #d1d5db !important;
+        }
+
+        .quantity-btn:active {
+            transform: scale(0.95);
+        }
+
+        .course-quantity {
+            border: none;
+            background: white;
+            font-weight: 600;
+            text-align: center;
+        }
+
+        .course-quantity:focus {
+            outline: none;
+            background: #f9fafb;
+        }
+
+        .course-list-item {
+            transition: all 0.3s ease;
+        }
+
+        .course-list-item:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            border-color: var(--color-dark-blue);
+        }
+
+        .course-checkbox-label {
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: 2px solid #e5e7eb;
+            border-radius: 8px;
+            padding: 16px 20px;
+            background: white;
+            margin-bottom: 0;
+        }
+
+        .course-checkbox-label:hover {
+            border-color: var(--color-dark-blue);
+            background-color: #f8fafc;
+            transform: translateY(-1px);
+        }
+
+        .course-checkbox-label.checked {
+            border-color: var(--color-dark-green);
+            background-color: var(--color-light-green);
+            box-shadow: 0 4px 12px rgba(20, 83, 45, 0.1);
+        }
+
+        .course-checkbox {
+            transform: scale(1.3);
+            margin-right: 16px;
+            accent-color: var(--color-dark-green);
+        }
+
+        .btn-remove {
+            cursor: pointer;
+            transition: all 0.2s ease;
+            background: none;
+            border: none;
+            padding: 8px;
+            border-radius: 4px;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .btn-remove:hover {
+            background-color: #fef2f2;
+            transform: scale(1.1);
+        }
+
+        #payment-options {
+            transition: all 0.3s ease;
+        }
+
+        @media (max-width: 768px) {
+            .calculator-container {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+            
+            .course-list-item > div {
+                flex-direction: column;
+                gap: 12px;
+            }
+            
+            .course-list-item > div > div:last-child {
+                width: 100%;
+                justify-content: space-between;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-container">
+                <div class="logo">
+                    <div class="logo-text">Empowering Nations</div>
+                </div>
+                <nav class="nav-links">
+                    <a href="index.html" class="nav-link">Home</a>
+                    <a href="courses.html" class="nav-link">Courses</a>
+                    <a href="calculator.html" class="nav-link active">Calculate Fees</a>
+                    <a href="contact.html" class="nav-link">Request a Quote</a>
+                    <a href="about.html" class="nav-link">About Us</a>
+                </nav>
+                <button class="mobile-menu-btn">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Page Header -->
+    <section class="hero" style="padding: 60px 0;">
+        <div class="container">
+            <h1>Calculate Training Fees</h1>
+            <p>Select your courses and see the applicable discounts applied to your total fee.</p>
+        </div>
+    </section>
+
+    <!-- Calculator Section -->
+    <section class="section calculator-section">
+        <div class="container">
+            <div class="calculator-container">
+                <div class="calculator-form">
+                    <h3 class="text-2xl font-bold text-dark-blue mb-6">Select Your Courses</h3>
+                    
+                    <div class="mb-8 p-6 bg-blue-50 rounded-lg border border-blue-200">
+                        <h4 class="text-xl font-semibold text-dark-blue mb-3">Discount Structure</h4>
+                        <ul class="text-gray-700 space-y-2">
+                            <li class="flex items-center">
+                                <span class="w-8 h-8 bg-gray-200 rounded-full flex items-center justify-center text-sm font-semibold mr-3">1</span>
+                                One course: No discount
+                            </li>
+                            <li class="flex items-center">
+                                <span class="w-8 h-8 bg-blue-200 rounded-full flex items-center justify-center text-sm font-semibold mr-3">2</span>
+                                Two courses: <span class="font-semibold text-green-600 ml-2">5% discount</span>
+                            </li>
+                            <li class="flex items-center">
+                                <span class="w-8 h-8 bg-green-200 rounded-full flex items-center justify-center text-sm font-semibold mr-3">3</span>
+                                Three courses: <span class="font-semibold text-green-600 ml-2">10% discount</span>
+                            </li>
+                            <li class="flex items-center">
+                                <span class="w-8 h-8 bg-purple-200 rounded-full flex items-center justify-center text-sm font-semibold mr-3">4+</span>
+                                Four or more courses: <span class="font-semibold text-green-600 ml-2">15% discount</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Quick Add Course</label>
+                        <div class="flex space-x-3">
+                            <select class="form-select flex-1" id="course-select">
+                                <option value="" disabled selected>Select a course to add</option>
+                                <option value="First Aid">First Aid - R1,500</option>
+                                <option value="Sewing">Sewing - R1,500</option>
+                                <option value="Landscaping">Landscaping - R1,500</option>
+                                <option value="Life Skills">Life Skills - R1,500</option>
+                                <option value="Child Minding">Child Minding - R750</option>
+                                <option value="Cooking">Cooking - R750</option>
+                                <option value="Garden Maintenance">Garden Maintenance - R750</option>
+                            </select>
+                            <button class="btn btn-primary whitespace-nowrap px-6" id="add-course-btn">
+                                <i class="fas fa-plus mr-2"></i>Add Course
+                            </button>
+                        </div>
+                    </div>
+
+                    <div id="course-list" class="mt-8">
+                        <!-- Course list will be populated by JavaScript -->
+                    </div>
+                </div>
+
+                <div class="calculator-result">
+                    <div class="result-title">Fee Summary</div>
+                    <div class="space-y-4 text-left mb-8">
+                        <div class="flex justify-between items-center py-3 border-b border-gray-200">
+                            <span class="font-medium text-gray-700">Courses Selected:</span>
+                            <span id="course-count" class="font-bold text-xl text-dark-blue">0</span>
+                        </div>
+                        <div class="flex justify-between items-center py-3 border-b border-gray-200">
+                            <span class="font-medium text-gray-700">Gross Fee:</span>
+                            <span id="gross-fee" class="font-bold text-lg text-dark-blue">R0.00</span>
+                        </div>
+                        <div class="flex justify-between items-center py-3 border-b border-gray-200">
+                            <span class="font-medium text-gray-700">Discount Applied:</span>
+                            <span id="discount-rate" class="font-bold text-lg text-green-600">0%</span>
+                        </div>
+                        <div class="flex justify-between items-center py-4 bg-green-50 rounded-lg px-6 mt-6 border border-green-200">
+                            <span class="font-semibold text-xl text-dark-green">NET FEE:</span>
+                            <span id="net-fee" class="font-bold text-3xl text-dark-green">R0.00</span>
+                        </div>
+                    </div>
+
+                    <div id="payment-options" class="mt-8 p-6 bg-white rounded-lg border border-gray-200 shadow-sm" style="display: none;">
+                        <h3 class="text-xl font-semibold mb-4 text-center text-dark-blue">Payment Options</h3>
+                        <div class="grid grid-cols-3 gap-4 text-center">
+                            <div class="p-4 bg-green-50 rounded-lg border border-green-200">
+                                <div class="text-2xl font-bold text-dark-green mb-2">1x</div>
+                                <div class="text-sm text-gray-600 mb-2">Full Payment</div>
+                                <div class="font-semibold text-dark-green" id="payment-single">R0</div>
+                            </div>
+                            <div class="p-4 bg-blue-50 rounded-lg border border-blue-200">
+                                <div class="text-2xl font-bold text-dark-blue mb-2">3x</div>
+                                <div class="text-sm text-gray-600 mb-2">Installments</div>
+                                <div class="font-semibold text-dark-blue" id="payment-three">R0</div>
+                            </div>
+                            <div class="p-4 bg-purple-50 rounded-lg border border-purple-200">
+                                <div class="text-2xl font-bold text-purple-700 mb-2">6x</div>
+                                <div class="text-sm text-gray-600 mb-2">Installments</div>
+                                <div class="font-semibold text-purple-700" id="payment-six">R0</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-8 space-y-4">
+                        <a href="contact.html" class="btn btn-primary w-full text-center block py-3 text-lg">
+                            <i class="fas fa-envelope mr-2"></i>Request More Information
+                        </a>
+                        <a href="courses.html" class="btn w-full text-center block py-3 text-lg bg-gray-600 text-white hover:bg-gray-700">
+                            <i class="fas fa-book mr-2"></i>Browse More Courses
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Course Selection Section -->
+    <section class="section">
+        <div class="container">
+            <div class="bg-white p-8 rounded-xl shadow-lg border border-gray-200">
+                <div class="section-title">
+                    <h2>Alternative Selection Method</h2>
+                    <p>You can also select courses using the checkboxes below</p>
+                </div>
+
+                <div class="course-selector mt-8">
+                    <!-- 6-Month Courses -->
+                    <div class="mb-8">
+                        <h3 class="text-2xl font-bold text-dark-green mb-6 pb-2 border-b">6-Month Courses (R1,500 each)</h3>
+                        <div class="grid gap-4">
+                            <label class="course-checkbox-label">
+                                <input type="checkbox" class="course-checkbox" value="First Aid">
+                                <div class="ml-4">
+                                    <div class="font-semibold text-lg text-gray-800">First Aid</div>
+                                    <div class="text-gray-600">Emergency response and life support training</div>
+                                </div>
+                            </label>
+                            <label class="course-checkbox-label">
+                                <input type="checkbox" class="course-checkbox" value="Sewing">
+                                <div class="ml-4">
+                                    <div class="font-semibold text-lg text-gray-800">Sewing</div>
+                                    <div class="text-gray-600">Garment alterations and tailoring services</div>
+                                </div>
+                            </label>
+                            <label class="course-checkbox-label">
+                                <input type="checkbox" class="course-checkbox" value="Landscaping">
+                                <div class="ml-4">
+                                    <div class="font-semibold text-lg text-gray-800">Landscaping</div>
+                                    <div class="text-gray-600">Garden design and maintenance services</div>
+                                </div>
+                            </label>
+                            <label class="course-checkbox-label">
+                                <input type="checkbox" class="course-checkbox" value="Life Skills">
+                                <div class="ml-4">
+                                    <div class="font-semibold text-lg text-gray-800">Life Skills</div>
+                                    <div class="text-gray-600">Essential life and financial management skills</div>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- 6-Week Courses -->
+                    <div>
+                        <h3 class="text-2xl font-bold text-dark-green mb-6 pb-2 border-b">6-Week Courses (R750 each)</h3>
+                        <div class="grid gap-4">
+                            <label class="course-checkbox-label">
+                                <input type="checkbox" class="course-checkbox" value="Child Minding">
+                                <div class="ml-4">
+                                    <div class="font-semibold text-lg text-gray-800">Child Minding</div>
+                                    <div class="text-gray-600">Professional childcare and development</div>
+                                </div>
+                            </label>
+                            <label class="course-checkbox-label">
+                                <input type="checkbox" class="course-checkbox" value="Cooking">
+                                <div class="ml-4">
+                                    <div class="font-semibold text-lg text-gray-800">Cooking</div>
+                                    <div class="text-gray-600">Nutritious meal preparation and cooking</div>
+                                </div>
+                            </label>
+                            <label class="course-checkbox-label">
+                                <input type="checkbox" class="course-checkbox" value="Garden Maintenance">
+                                <div class="ml-4">
+                                    <div class="font-semibold text-lg text-gray-800">Garden Maintenance</div>
+                                    <div class="text-gray-600">Basic garden care and plant management</div>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-8 text-center">
+                    <button id="clear-calculator" class="btn bg-gray-600 text-white hover:bg-gray-700 px-8 py-3">
+                        <i class="fas fa-trash-alt mr-2"></i>Clear All Selections
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-container">
+                <div class="footer-col">
+                    <h3>Empowering Nations</h3>
+                    <p>Transforming futures through quality skills training programs that empower individuals and communities.</p>
+                </div>
+                <div class="footer-col">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="courses.html">Courses</a></li>
+                        <li><a href="calculator.html">Calculate Fees</a></li>
+                        <li><a href="contact.html">Request a Quote</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Courses</h3>
+                    <ul class="footer-links">
+                        <li><a href="courses.html#six-month">First Aid</a></li>
+                        <li><a href="courses.html#six-month">Sewing</a></li>
+                        <li><a href="courses.html#six-month">Landscaping</a></li>
+                        <li><a href="courses.html#six-week">Child Minding</a></li>
+                        <li><a href="courses.html#six-week">Cooking</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Contact Info</h3>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-map-marker-alt"></i> Durban, South Africa</li>
+                        <li><i class="fas fa-phone"></i> +27 (0) 72 038 4368</li>
+                        <li><i class="fas fa-envelope"></i> empoweringnations.co.za@gmail.com</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; <span id="current-year"></span> Empowering Nations. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript Files -->
+    <script src="js/main.js"></script>
+    <script src="js/navigation.js"></script>
+    
+    <!-- Calculator JavaScript (Inline for reliability) -->
+    <script>
+        class FeesCalculator {
+            constructor() {
+                this.selectedCourses = [];
+                this.courses = {
+                    'First Aid': { fee: 1500, duration: '6-month' },
+                    'Sewing': { fee: 1500, duration: '6-month' },
+                    'Landscaping': { fee: 1500, duration: '6-month' },
+                    'Life Skills': { fee: 1500, duration: '6-month' },
+                    'Child Minding': { fee: 750, duration: '6-week' },
+                    'Cooking': { fee: 750, duration: '6-week' },
+                    'Garden Maintenance': { fee: 750, duration: '6-week' }
+                };
+                this.init();
+            }
+            
+            init() {
+                console.log('💰 Calculator initialized');
+                this.loadStoredCourses();
+                this.initializeEventListeners();
+                this.updateDisplay();
+            }
+            
+            loadStoredCourses() {
+                const storedCourse = sessionStorage.getItem('selectedCourse');
+                if (storedCourse && this.courses[storedCourse]) {
+                    this.addCourse(storedCourse);
+                    sessionStorage.removeItem('selectedCourse');
+                }
+            }
+            
+            initializeEventListeners() {
+                // Add course button
+                const addCourseBtn = document.getElementById('add-course-btn');
+                if (addCourseBtn) {
+                    addCourseBtn.addEventListener('click', () => this.handleAddCourse());
+                }
+                
+                // Course select change
+                const courseSelect = document.getElementById('course-select');
+                if (courseSelect) {
+                    courseSelect.addEventListener('change', () => {
+                        if (courseSelect.value) {
+                            this.handleAddCourse();
+                        }
+                    });
+                }
+                
+                // Checkboxes
+                document.querySelectorAll('.course-checkbox').forEach(checkbox => {
+                    checkbox.addEventListener('change', (e) => {
+                        const courseName = e.target.value;
+                        if (e.target.checked) {
+                            this.addCourse(courseName);
+                        } else {
+                            this.removeCourseByName(courseName);
+                        }
+                    });
+                });
+                
+                // Clear button
+                const clearBtn = document.getElementById('clear-calculator');
+                if (clearBtn) {
+                    clearBtn.addEventListener('click', () => this.clearAllCourses());
+                }
+            }
+            
+            handleAddCourse() {
+                const courseSelect = document.getElementById('course-select');
+                if (courseSelect && courseSelect.value) {
+                    this.addCourse(courseSelect.value);
+                    courseSelect.selectedIndex = 0;
+                }
+            }
+            
+            addCourse(courseName) {
+                console.log('➕ Adding course:', courseName);
+                
+                const existingIndex = this.selectedCourses.findIndex(course => course.name === courseName);
+                
+                if (existingIndex !== -1) {
+                    this.selectedCourses[existingIndex].quantity += 1;
+                } else {
+                    this.selectedCourses.push({
+                        id: Date.now() + Math.random(),
+                        name: courseName,
+                        price: this.courses[courseName].fee,
+                        quantity: 1
+                    });
+                }
+                
+                this.updateDisplay();
+                this.showNotification(`"${courseName}" added to calculation`, 'success');
+            }
+            
+            removeCourseByName(courseName) {
+                const courseIndex = this.selectedCourses.findIndex(course => course.name === courseName);
+                if (courseIndex !== -1) {
+                    this.selectedCourses.splice(courseIndex, 1);
+                    this.updateDisplay();
+                }
+            }
+            
+            removeCourse(courseId) {
+                this.selectedCourses = this.selectedCourses.filter(course => course.id !== courseId);
+                this.updateDisplay();
+            }
+            
+            updateCourseQuantity(courseId, quantity) {
+                const course = this.selectedCourses.find(c => c.id === courseId);
+                if (course) {
+                    course.quantity = Math.max(1, Math.min(10, parseInt(quantity) || 1));
+                    this.updateDisplay();
+                }
+            }
+            
+            calculateTotal() {
+                return this.selectedCourses.reduce((total, course) => {
+                    return total + (course.price * course.quantity);
+                }, 0);
+            }
+            
+            calculateDiscount() {
+                const courseCount = this.selectedCourses.length;
+                let discountRate = 0;
+                
+                if (courseCount === 2) discountRate = 0.05;
+                else if (courseCount === 3) discountRate = 0.10;
+                else if (courseCount >= 4) discountRate = 0.15;
+                
+                const grossTotal = this.calculateTotal();
+                const discountAmount = grossTotal * discountRate;
+                const netTotal = grossTotal - discountAmount;
+                
+                return {
+                    courseCount,
+                    grossTotal,
+                    discountRate: discountRate * 100,
+                    discountAmount,
+                    netTotal
+                };
+            }
+            
+            updateDisplay() {
+                const calculation = this.calculateDiscount();
+                
+                // Update summary elements
+                document.getElementById('course-count').textContent = calculation.courseCount;
+                document.getElementById('gross-fee').textContent = this.formatCurrency(calculation.grossTotal);
+                document.getElementById('discount-rate').textContent = calculation.discountRate + '%';
+                document.getElementById('net-fee').textContent = this.formatCurrency(calculation.netTotal);
+                
+                // Update main total
+                const totalElement = document.getElementById('total-cost');
+                if (totalElement) {
+                    totalElement.textContent = this.formatCurrency(calculation.netTotal);
+                }
+                
+                // Update payment options
+                this.updatePaymentOptions(calculation.netTotal);
+                
+                // Update course list
+                this.updateCourseList();
+                
+                // Update checkbox states
+                this.updateCheckboxStates();
+            }
+            
+            updateCourseList() {
+                const courseList = document.getElementById('course-list');
+                if (!courseList) return;
+                
+                if (this.selectedCourses.length === 0) {
+                    courseList.innerHTML = `
+                        <div class="no-courses text-gray-500 text-center py-12 border-2 border-dashed border-gray-300 rounded-lg bg-gray-50">
+                            <i class="fas fa-calculator text-5xl mb-4 text-gray-400"></i>
+                            <p class="text-lg mb-2">No courses selected yet</p>
+                            <p class="text-sm">Use the dropdown above or checkboxes below to add courses</p>
+                        </div>
+                    `;
+                    return;
+                }
+                
+                courseList.innerHTML = `
+                    <h4 class="text-xl font-semibold mb-4 text-dark-blue border-b pb-2">Selected Courses (${this.selectedCourses.length})</h4>
+                    ${this.selectedCourses.map(course => `
+                        <div class="course-list-item bg-white p-4 rounded-lg border border-gray-200 mb-3 shadow-sm" data-course-id="${course.id}">
+                            <div class="flex justify-between items-center">
+                                <div class="flex-1">
+                                    <div class="font-semibold text-dark-blue text-lg">${course.name}</div>
+                                    <div class="text-sm text-gray-600">${this.courses[course.name].duration} • ${this.formatCurrency(course.price)} each</div>
+                                </div>
+                                <div class="flex items-center space-x-4">
+                                    <div class="flex items-center border border-gray-300 rounded-lg">
+                                        <button class="quantity-btn decrease w-8 h-8 flex items-center justify-center hover:bg-gray-200 transition-colors" data-course-id="${course.id}">-</button>
+                                        <input type="number" class="course-quantity w-12 h-8 text-center border-x border-gray-300" value="${course.quantity}" min="1" max="10" data-course-id="${course.id}">
+                                        <button class="quantity-btn increase w-8 h-8 flex items-center justify-center hover:bg-gray-200 transition-colors" data-course-id="${course.id}">+</button>
+                                    </div>
+                                    <div class="font-semibold text-dark-green text-lg min-w-24 text-right">
+                                        ${this.formatCurrency(course.price * course.quantity)}
+                                    </div>
+                                    <button class="btn-remove text-red-500 hover:text-red-700 transition-colors" data-course-id="${course.id}" title="Remove course">
+                                        <i class="fas fa-times text-lg"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    `).join('')}
+                `;
+                
+                // Attach events to dynamic elements
+                this.attachCourseListEvents();
+            }
+            
+            attachCourseListEvents() {
+                // Quantity inputs
+                document.querySelectorAll('.course-quantity').forEach(input => {
+                    input.addEventListener('change', (e) => {
+                        const courseId = e.target.getAttribute('data-course-id');
+                        const quantity = e.target.value;
+                        this.updateCourseQuantity(courseId, quantity);
+                    });
+                });
+                
+                // Quantity buttons
+                document.querySelectorAll('.quantity-btn').forEach(button => {
+                    button.addEventListener('click', (e) => {
+                        const courseId = e.target.closest('.quantity-btn').getAttribute('data-course-id');
+                        const isIncrease = e.target.closest('.quantity-btn').classList.contains('increase');
+                        const course = this.selectedCourses.find(c => c.id === courseId);
+                        
+                        if (course) {
+                            if (isIncrease && course.quantity < 10) {
+                                course.quantity += 1;
+                            } else if (!isIncrease && course.quantity > 1) {
+                                course.quantity -= 1;
+                            }
+                            this.updateDisplay();
+                        }
+                    });
+                });
+                
+                // Remove buttons
+                document.querySelectorAll('.btn-remove').forEach(button => {
+                    button.addEventListener('click', (e) => {
+                        const courseId = e.target.closest('.btn-remove').getAttribute('data-course-id');
+                        this.removeCourse(courseId);
+                    });
+                });
+            }
+            
+            updatePaymentOptions(totalAmount) {
+                const paymentOptions = document.getElementById('payment-options');
+                if (!paymentOptions) return;
+                
+                if (totalAmount > 0) {
+                    paymentOptions.style.display = 'block';
+                    document.getElementById('payment-single').textContent = this.formatCurrency(totalAmount);
+                    document.getElementById('payment-three').textContent = this.formatCurrency(totalAmount / 3);
+                    document.getElementById('payment-six').textContent = this.formatCurrency(totalAmount / 6);
+                } else {
+                    paymentOptions.style.display = 'none';
+                }
+            }
+            
+            updateCheckboxStates() {
+                document.querySelectorAll('.course-checkbox').forEach(checkbox => {
+                    const courseName = checkbox.value;
+                    const isSelected = this.selectedCourses.some(course => course.name === courseName);
+                    checkbox.checked = isSelected;
+                    
+                    const label = checkbox.closest('.course-checkbox-label');
+                    if (label) {
+                        label.classList.toggle('checked', isSelected);
+                    }
+                });
+            }
+            
+            clearAllCourses() {
+                this.selectedCourses = [];
+                this.updateDisplay();
+                this.showNotification('All courses cleared', 'info');
+            }
+            
+            formatCurrency(amount) {
+                return 'R' + amount.toLocaleString('en-ZA', {
+                    minimumFractionDigits: 2,
+                    maximumFractionDigits: 2
+                });
+            }
+            
+            showNotification(message, type = 'info') {
+                document.querySelectorAll('.calculator-notification').forEach(el => el.remove());
+                
+                const notification = document.createElement('div');
+                notification.className = `calculator-notification calculator-notification-${type}`;
+                notification.innerHTML = `
+                    <div class="flex items-center">
+                        <i class="fas fa-${type === 'success' ? 'check-circle' : type === 'error' ? 'exclamation-circle' : 'info-circle'} mr-2"></i>
+                        ${message}
+                    </div>
+                `;
+                
+                document.body.appendChild(notification);
+                
+                setTimeout(() => {
+                    if (notification.parentNode) {
+                        notification.parentNode.removeChild(notification);
+                    }
+                }, 3000);
+            }
+        }
+
+        // Initialize calculator when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            // Set current year
+            document.getElementById('current-year').textContent = new Date().getFullYear();
+            
+            // Initialize calculator
+            window.feesCalculator = new FeesCalculator();
+            
+            // Initialize mobile menu
+            const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+            const navLinks = document.querySelector('.nav-links');
+            if (mobileMenuBtn && navLinks) {
+                mobileMenuBtn.addEventListener('click', function() {
+                    navLinks.classList.toggle('active');
+                    const icon = this.querySelector('i');
+                    if (navLinks.classList.contains('active')) {
+                        icon.classList.remove('fa-bars');
+                        icon.classList.add('fa-times');
+                    } else {
+                        icon.classList.remove('fa-times');
+                        icon.classList.add('fa-bars');
+                    }
+                });
+            }
+            
+            console.log('✅ Calculator page fully loaded and initialized');
+        });
+    </script>
+</body>
+</html>
+
+
+
+<!-- CODE ATTRIBUTION -->
+<!-- TITLE: Responsive Navigation Bar Example -->
+<!-- AUTHOR: W3Schools Online Web Tutorials -->
+<!-- DATE: Accessed on 31 October 2025 -->
+<!-- VERSION: Example available on W3Schools Responsive Navigation Bar Tutorial -->
+<!-- AVAILABLE: https://www.w3schools.com/howto/howto_js_topnav_responsive.asp -->

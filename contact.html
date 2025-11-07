@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - Empowering Nations</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-container">
+                <div class="logo">
+                    <div class="logo-text">Empowering Nations</div>
+                </div>
+                <nav class="nav-links">
+                    <a href="index.html" class="nav-link">Home</a>
+                    <a href="courses.html" class="nav-link">Courses</a>
+                    <a href="calculator.html" class="nav-link">Calculate Fees</a>
+                    <a href="contact.html" class="nav-link active">Contact Us</a>
+                    <a href="about.html" class="nav-link">About Us</a>
+                </nav>
+                <button class="mobile-menu-btn">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Page Header -->
+    <section class="hero" style="padding: 60px 0; background: var(--color-dark-blue);">
+        <div class="container">
+            <h1>Contact Us</h1>
+            <p>Get in touch with us for more information about our courses and programs.</p>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="section contact-section">
+        <div class="container">
+            <div class="contact-container">
+                <div class="contact-info">
+                    <h3>Get In Touch</h3>
+                    <div class="contact-details">
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <div>
+                                <h4>Our Location</h4>
+                                <p>Durban, South Africa</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-phone"></i>
+                            </div>
+                            <div>
+                                <h4>Phone Number</h4>
+                                <p>+27 (0) 72 038 4368</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <div>
+                                <h4>Email Address</h4>
+                                <p>empoweringnations.co.za@gmail.com</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <div>
+                                <h4>Office Hours</h4>
+                                <p>Monday - Friday: 8:00 AM - 5:00 PM</p>
+                                <p>Saturday: 9:00 AM - 1:00 PM</p>
+                            </div>
+                        </div>
+                   
+                </div>
+                <div class="contact-form">
+                    <h3>Request a Quote</h3>
+                    <p class="text-gray-600 mb-6">Need a quote for bulk employee training? Fill out the form below, and we'll contact you shortly.</p>
+                    
+                    <form id="quote-form" class="space-y-6">
+                        <div class="form-group">
+                            <label for="name" class="form-label">Your Full Name / Company Name *</label>
+                            <input type="text" id="name" name="name" required class="form-input" placeholder="Enter your name or company">
+                        </div>
+                        <div class="form-group">
+                            <label for="email" class="form-label">Email Address *</label>
+                            <input type="email" id="email" name="email" required class="form-input" placeholder="Enter your email">
+                        </div>
+                        <div class="form-group">
+                            <label for="phone" class="form-label">Phone Number *</label>
+                            <input type="tel" id="phone" name="phone" required class="form-input" placeholder="Enter your phone number">
+                        </div>
+                        <div class="form-group">
+                            <label for="courses" class="form-label">Courses of Interest</label>
+                            <select id="courses" name="courses" class="form-select" multiple>
+                                <option value="First Aid">First Aid</option>
+                                <option value="Sewing">Sewing</option>
+                                <option value="Landscaping">Landscaping</option>
+                                <option value="Life Skills">Life Skills</option>
+                                <option value="Child Minding">Child Minding</option>
+                                <option value="Cooking">Cooking</option>
+                                <option value="Garden Maintenance">Garden Maintenance</option>
+                            </select>
+                            <small class="text-gray-500">Hold Ctrl/Cmd to select multiple courses</small>
+                        </div>
+                        <div class="form-group">
+                            <label for="participants" class="form-label">Number of Participants</label>
+                            <input type="number" id="participants" name="participants" class="form-input" placeholder="Number of people to train">
+                        </div>
+                        <div class="form-group">
+                            <label for="message" class="form-label">Your Request / Message *</label>
+                            <textarea id="message" name="message" rows="4" required class="form-input" placeholder="Tell us about your training needs..."></textarea>
+                        </div>
+                        <div id="apiMessage" class="hidden" role="alert"></div>
+
+                        <button type="submit" id="saveQuoteBtn" class="w-full flex justify-center py-3 px-4 border border-transparent rounded-md shadow-sm text-lg font-medium text-white bg-green-600 hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-green-500 disabled:opacity-50 disabled:cursor-not-allowed">
+                            Submit Quote Request
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="section about-section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Frequently Asked Questions</h2>
+                <p>Find answers to common questions about our programs and enrollment process.</p>
+            </div>
+            <div class="about-content">
+                <div class="about-text">
+                    <div class="faq-item" style="margin-bottom: 20px;">
+                        <h4 class="text-xl font-semibold text-dark-blue mb-2">How do I enroll in a course?</h4>
+                        <p class="text-gray-700">You can enroll directly by contacting us through this form, calling our office, or visiting us in person. We'll guide you through the registration process and help you choose the right courses.</p>
+                    </div>
+                    <div class="faq-item" style="margin-bottom: 20px;">
+                        <h4 class="text-xl font-semibold text-dark-blue mb-2">Do you offer group discounts?</h4>
+                        <p class="text-gray-700">Yes, we offer special pricing for groups and organizations. Contact us with details about your group size and training needs for a customized quote.</p>
+                    </div>
+                    <div class="faq-item" style="margin-bottom: 20px;">
+                        <h4 class="text-xl font-semibold text-dark-blue mb-2">Can courses be customized for our organization?</h4>
+                        <p class="text-gray-700">Absolutely! We can tailor our training programs to meet your specific organizational needs. Let us know your requirements in the message field.</p>
+                    </div>
+                    <div class="faq-item" style="margin-bottom: 20px;">
+                        <h4 class="text-xl font-semibold text-dark-blue mb-2">What payment options are available?</h4>
+                        <p class="text-gray-700">We offer flexible payment plans, including installment options. We also accept various payment methods including bank transfers and cash payments.</p>
+                    </div>
+                </div>
+                <div class="about-image">
+                    <i class="fas fa-question-circle"></i>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-container">
+                <div class="footer-col">
+                    <h3>Empowering Nations</h3>
+                    <p>Transforming futures through quality skills training programs that empower individuals and communities.</p>
+                </div>
+                <div class="footer-col">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="courses.html">Courses</a></li>
+                        <li><a href="calculator.html">Calculate Fees</a></li>
+                        <li><a href="contact.html">Request a Quote</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Courses</h3>
+                    <ul class="footer-links">
+                        <li><a href="courses.html#six-month">First Aid</a></li>
+                        <li><a href="courses.html#six-month">Sewing</a></li>
+                        <li><a href="courses.html#six-month">Landscaping</a></li>
+                        <li><a href="courses.html#six-week">Child Minding</a></li>
+                        <li><a href="courses.html#six-week">Cooking</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Contact Info</h3>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-map-marker-alt"></i> Durban, South Africa</li>
+                        <li><i class="fas fa-phone"></i> +27 (0) 72 038 4368</li>
+                        <li><i class="fas fa-envelope"></i> empoweringnations.co.za@gmail.com</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; <span id="current-year"></span> Empowering Nations. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script src="js/navigation.js"></script>
+</body>
+</html>
+
+
+<!-- CODE ATTRIBUTION -->
+<!-- TITLE: Responsive Navigation Bar Example -->
+<!-- AUTHOR: W3Schools Online Web Tutorials -->
+<!-- DATE: Accessed on 31 October 2025 -->
+<!-- VERSION: Example available on W3Schools Responsive Navigation Bar Tutorial -->
+<!-- AVAILABLE: https://www.w3schools.com/howto/howto_js_topnav_responsive.asp -->

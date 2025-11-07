@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Courses - Empowering Nations</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .course-content-list {
+            list-style: none;
+            padding: 0;
+            margin: 15px 0;
+        }
+        .course-content-list li {
+            padding: 8px 0;
+            padding-left: 24px;
+            position: relative;
+            border-bottom: 1px solid #f3f4f6;
+        }
+        .course-content-list li:before {
+            content: "✓";
+            color: var(--color-dark-green);
+            position: absolute;
+            left: 0;
+            font-weight: bold;
+        }
+        .course-content-list li:last-child {
+            border-bottom: none;
+        }
+        .course-details {
+            background: #f8f9fa;
+            padding: 12px 16px;
+            border-radius: 8px;
+            margin: 15px 0;
+            border-left: 4px solid var(--color-dark-blue);
+        }
+        .tab-content {
+            display: none;
+        }
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.5s ease-in;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-container">
+                <div class="logo">
+                    <div class="logo-text">Empowering Nations</div>
+                </div>
+                <nav class="nav-links">
+                    <a href="index.html" class="nav-link">Home</a>
+                    <a href="courses.html" class="nav-link active">Courses</a>
+                    <a href="calculator.html" class="nav-link">Calculate Fees</a>
+                    <a href="contact.html" class="nav-link">Request a Quote</a>
+                    <a href="about.html" class="nav-link">About Us</a>
+                </nav>
+                <button class="mobile-menu-btn">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Page Header -->
+    <section class="hero" style="padding: 60px 0; background: var(--color-dark-blue);">
+        <div class="container">
+            <h1>Our Courses</h1>
+            <p>Browse our comprehensive selection of skills training courses designed for domestic workers and gardeners.</p>
+        </div>
+    </section>
+
+    <!-- Course Navigation -->
+    <section class="section" style="padding-top: 40px; padding-bottom: 20px;">
+        <div class="container">
+            <div class="about-tabs">
+                <button class="tab-btn active" onclick="switchTab('six-month')">
+                    <i class="fas fa-graduation-cap mr-2"></i>6-Month Learnerships
+                </button>
+                <button class="tab-btn" onclick="switchTab('six-week')">
+                    <i class="fas fa-certificate mr-2"></i>6-Week Short Courses
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6-Month Courses -->
+    <section id="six-month" class="section tab-content active">
+        <div class="container">
+            <div class="section-title">
+                <h2>6-Month Learnerships</h2>
+                <p>Comprehensive training programs designed to provide in-depth skills and knowledge for career advancement.</p>
+            </div>
+            <div class="courses-grid">
+                <!-- First Aid -->
+                <div class="course-card">
+                    <div class="course-image" style="background: linear-gradient(135deg, #dc2626, #ef4444);">
+                        <i class="fas fa-first-aid"></i>
+                    </div>
+                    <div class="course-content">
+                        <h3>First Aid</h3>
+                        <p>To provide first aid awareness and basic life support</p>
+                        <div class="course-details">
+                            <p><strong>Duration:</strong> 6 months</p>
+                            <p><strong>Fee:</strong> R1,500</p>
+                            <p><strong>Format:</strong> Practical hands-on training</p>
+                        </div>
+                        <ul class="course-content-list">
+                            <li>Wounds and bleeding</li>
+                            <li>Burns and fractures</li>
+                            <li>Emergency scene management</li>
+                            <li>Cardio-Pulmonary Resuscitation (CPR)</li>
+                            <li>Respiratory distress e.g., Choking, blocked airway</li>
+                        </ul>
+                        <button class="course-btn" onclick="addToCalculator('First Aid')">
+                            <i class="fas fa-calculator mr-2"></i>Add to Calculator
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Sewing -->
+                <div class="course-card">
+                    <div class="course-image" style="background: linear-gradient(135deg, #7c3aed, #8b5cf6);">
+                        <i class="fas fa-tshirt"></i>
+                    </div>
+                    <div class="course-content">
+                        <h3>Sewing</h3>
+                        <p>To provide alterations and new garment tailoring services</p>
+                        <div class="course-details">
+                            <p><strong>Duration:</strong> 6 months</p>
+                            <p><strong>Fee:</strong> R1,500</p>
+                            <p><strong>Format:</strong> Practical workshop training</p>
+                        </div>
+                        <ul class="course-content-list">
+                            <li>Types of stitches</li>
+                            <li>Threading a sewing machine</li>
+                            <li>Sewing buttons, zips, hems and seams</li>
+                            <li>Alterations</li>
+                            <li>Designing and sewing new garments</li>
+                        </ul>
+                        <button class="course-btn" onclick="addToCalculator('Sewing')">
+                            <i class="fas fa-calculator mr-2"></i>Add to Calculator
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Landscaping -->
+                <div class="course-card">
+                    <div class="course-image" style="background: linear-gradient(135deg, #059669, #10b981);">
+                        <i class="fas fa-tree"></i>
+                    </div>
+                    <div class="course-content">
+                        <h3>Landscaping</h3>
+                        <p>To provide landscaping services for new and established gardens</p>
+                        <div class="course-details">
+                            <p><strong>Duration:</strong> 6 months</p>
+                            <p><strong>Fee:</strong> R1,500</p>
+                            <p><strong>Format:</strong> Field and practical training</p>
+                        </div>
+                        <ul class="course-content-list">
+                            <li>Indigenous and exotic plants and trees</li>
+                            <li>Fixed structures (fountains, statues, benches, tables, built-in braai)</li>
+                            <li>Balancing of plants and trees in a garden</li>
+                            <li>Aesthetics of plant shapes and colours</li>
+                            <li>Garden layout</li>
+                        </ul>
+                        <button class="course-btn" onclick="addToCalculator('Landscaping')">
+                            <i class="fas fa-calculator mr-2"></i>Add to Calculator
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Life Skills -->
+                <div class="course-card">
+                    <div class="course-image" style="background: linear-gradient(135deg, #d97706, #f59e0b);">
+                        <i class="fas fa-hands-helping"></i>
+                    </div>
+                    <div class="course-content">
+                        <h3>Life Skills</h3>
+                        <p>To provide skills to navigate basic life necessities</p>
+                        <div class="course-details">
+                            <p><strong>Duration:</strong> 6 months</p>
+                            <p><strong>Fee:</strong> R1,500</p>
+                            <p><strong>Format:</strong> Classroom and practical sessions</p>
+                        </div>
+                        <ul class="course-content-list">
+                            <li>Opening a bank account</li>
+                            <li>Basic labour law (know your rights)</li>
+                            <li>Basic reading and writing literacy</li>
+                            <li>Basic numeric literacy</li>
+                        </ul>
+                        <button class="course-btn" onclick="addToCalculator('Life Skills')">
+                            <i class="fas fa-calculator mr-2"></i>Add to Calculator
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6-Week Courses -->
+    <section id="six-week" class="section tab-content">
+        <div class="container">
+            <div class="section-title">
+                <h2>6-Week Short Courses</h2>
+                <p>Focused skills training for quick learning and immediate application in the workplace or personal ventures.</p>
+            </div>
+            <div class="courses-grid">
+                <!-- Child Minding -->
+                <div class="course-card">
+                    <div class="course-image" style="background: linear-gradient(135deg, #ec4899, #f472b6);">
+                        <i class="fas fa-baby"></i>
+                    </div>
+                    <div class="course-content">
+                        <h3>Child Minding</h3>
+                        <p>To provide basic child and baby care</p>
+                        <div class="course-details">
+                            <p><strong>Duration:</strong> 6 weeks</p>
+                            <p><strong>Fee:</strong> R750</p>
+                            <p><strong>Format:</strong> Practical childcare training</p>
+                        </div>
+                        <ul class="course-content-list">
+                            <li>Birth to six-month old baby needs</li>
+                            <li>Seven-month to one year old needs</li>
+                            <li>Toddler needs</li>
+                            <li>Educational toys</li>
+                        </ul>
+                        <button class="course-btn" onclick="addToCalculator('Child Minding')">
+                            <i class="fas fa-calculator mr-2"></i>Add to Calculator
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Cooking -->
+                <div class="course-card">
+                    <div class="course-image" style="background: linear-gradient(135deg, #dc2626, #ef4444);">
+                        <i class="fas fa-utensils"></i>
+                    </div>
+                    <div class="course-content">
+                        <h3>Cooking</h3>
+                        <p>To prepare and cook nutritious family meals</p>
+                        <div class="course-details">
+                            <p><strong>Duration:</strong> 6 weeks</p>
+                            <p><strong>Fee:</strong> R750</p>
+                            <p><strong>Format:</strong> Kitchen practical training</p>
+                        </div>
+                        <ul class="course-content-list">
+                            <li>Nutritional requirements for a healthy body</li>
+                            <li>Types of protein, carbohydrates and vegetables</li>
+                            <li>Planning meals</li>
+                            <li>Tasty and nutritious recipes</li>
+                            <li>Preparation and cooking of meals</li>
+                        </ul>
+                        <button class="course-btn" onclick="addToCalculator('Cooking')">
+                            <i class="fas fa-calculator mr-2"></i>Add to Calculator
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Garden Maintenance -->
+                <div class="course-card">
+                    <div class="course-image" style="background: linear-gradient(135deg, #059669, #10b981);">
+                        <i class="fas fa-leaf"></i>
+                    </div>
+                    <div class="course-content">
+                        <h3>Garden Maintenance</h3>
+                        <p>To provide basic knowledge of watering, pruning and planting in a domestic garden</p>
+                        <div class="course-details">
+                            <p><strong>Duration:</strong> 6 weeks</p>
+                            <p><strong>Fee:</strong> R750</p>
+                            <p><strong>Format:</strong> Garden practical training</p>
+                        </div>
+                        <ul class="course-content-list">
+                            <li>Pruning and propagation of plants</li>
+                            <li>Planting techniques for different plant types</li>
+                        </ul>
+                        <button class="course-btn" onclick="addToCalculator('Garden Maintenance')">
+                            <i class="fas fa-calculator mr-2"></i>Add to Calculator
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to Action -->
+    <section class="section calculator-section">
+        <div class="container">
+            <div class="calculator-container">
+                <div class="calculator-form">
+                    <h3>Ready to Enroll?</h3>
+                    <p>Use our fees calculator to estimate your total training costs and explore available discounts for multiple courses.</p>
+                    <p><strong>Discounts available:</strong> 5% for 2 courses, 10% for 3 courses, 15% for 4+ courses</p>
+                    <div class="mt-6">
+                        <a href="contact.html" class="btn btn-primary mr-4">
+                            <i class="fas fa-envelope mr-2"></i>Contact Us
+                        </a>
+                        <a href="calculator.html" class="btn">
+                            <i class="fas fa-calculator mr-2"></i>Go to Calculator
+                        </a>
+                    </div>
+                </div>
+                <div class="calculator-result">
+                    <div class="result-title">Calculate Your Fees</div>
+                    <div class="result-amount">R0</div>
+                    <div class="result-details">
+                        <p>Get an instant quote for your selected courses</p>
+                        <p class="text-sm mt-2">Add courses using the "Add to Calculator" buttons</p>
+                    </div>
+                    <a href="calculator.html" class="btn" style="margin-top: 20px;">
+                        <i class="fas fa-calculator mr-2"></i>Open Calculator
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-container">
+                <div class="footer-col">
+                    <h3>Empowering Nations</h3>
+                    <p>Transforming futures through quality skills training programs that empower individuals and communities.</p>
+                </div>
+                <div class="footer-col">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="courses.html">Courses</a></li>
+                        <li><a href="calculator.html">Calculate Fees</a></li>
+                        <li><a href="contact.html">Request a Quote</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Courses</h3>
+                    <ul class="footer-links">
+                        <li><a href="courses.html#six-month">First Aid</a></li>
+                        <li><a href="courses.html#six-month">Sewing</a></li>
+                        <li><a href="courses.html#six-month">Landscaping</a></li>
+                        <li><a href="courses.html#six-week">Child Minding</a></li>
+                        <li><a href="courses.html#six-week">Cooking</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Contact Info</h3>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-map-marker-alt"></i> Durban, South Africa</li>
+                        <li><i class="fas fa-phone"></i> +27 (0) 72 038 4368</li>
+                       
+                        <li><i class="fas fa-envelope"></i> empoweringnations.co.za@gmail.com</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; <span id="current-year"></span> Empowering Nations. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script src="js/navigation.js"></script>
+    
+    <!-- Courses Page Specific JavaScript -->
+    <script>
+        // Tab switching functionality
+        function switchTab(tabName) {
+            console.log('Switching to tab:', tabName);
+            
+            // Remove active class from all tabs and contents
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            document.querySelectorAll('.tab-content').forEach(content => {
+                content.classList.remove('active');
+            });
+            
+            // Add active class to clicked tab and corresponding content
+            const activeTab = document.querySelector(`.tab-btn:nth-child(${tabName === 'six-month' ? 1 : 2})`);
+            const activeContent = document.getElementById(tabName);
+            
+            if (activeTab && activeContent) {
+                activeTab.classList.add('active');
+                activeContent.classList.add('active');
+                
+                // Scroll to the top of the courses section
+                document.getElementById(tabName).scrollIntoView({ 
+                    behavior: 'smooth',
+                    block: 'start'
+                });
+            }
+        }
+
+        // Add to calculator function
+        function addToCalculator(courseName) {
+            console.log('Adding to calculator:', courseName);
+            
+            // Store the selected course in sessionStorage
+            sessionStorage.setItem('selectedCourse', courseName);
+            
+            // Show confirmation message
+            showNotification(`"${courseName}" added to calculator! Redirecting...`, 'success');
+            
+            // Redirect to calculator after a short delay
+            setTimeout(() => {
+                window.location.href = 'calculator.html';
+            }, 1500);
+        }
+
+        // Notification function
+        function showNotification(message, type = 'info') {
+            // Remove existing notifications
+            document.querySelectorAll('.course-notification').forEach(el => el.remove());
+            
+            const notification = document.createElement('div');
+            notification.className = `course-notification course-notification-${type}`;
+            notification.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                padding: 16px 20px;
+                border-radius: 8px;
+                color: white;
+                font-weight: 500;
+                z-index: 1000;
+                animation: slideIn 0.3s ease, slideOut 0.3s ease 2.7s;
+                max-width: 300px;
+                box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+                background: ${type === 'success' ? 'var(--color-dark-green)' : type === 'error' ? '#dc2626' : 'var(--color-dark-blue)'};
+                border-left: 4px solid ${type === 'success' ? '#059669' : type === 'error' ? '#b91c1c' : '#1e40af'};
+            `;
+            
+            notification.innerHTML = `
+                <div class="flex items-center">
+                    <i class="fas fa-${type === 'success' ? 'check-circle' : type === 'error' ? 'exclamation-circle' : 'info-circle'} mr-2"></i>
+                    ${message}
+                </div>
+            `;
+            
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                if (notification.parentNode) {
+                    notification.parentNode.removeChild(notification);
+                }
+            }, 2500);
+        }
+
+        // Initialize page
+        document.addEventListener('DOMContentLoaded', function() {
+            // Set current year
+            document.getElementById('current-year').textContent = new Date().getFullYear();
+            
+            // Initialize mobile menu
+            const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+            const navLinks = document.querySelector('.nav-links');
+            if (mobileMenuBtn && navLinks) {
+                mobileMenuBtn.addEventListener('click', function() {
+                    navLinks.classList.toggle('active');
+                    const icon = this.querySelector('i');
+                    if (navLinks.classList.contains('active')) {
+                        icon.classList.remove('fa-bars');
+                        icon.classList.add('fa-times');
+                    } else {
+                        icon.classList.remove('fa-times');
+                        icon.classList.add('fa-bars');
+                    }
+                });
+            }
+            
+            // Add smooth scrolling for anchor links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        target.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    }
+                });
+            });
+            
+            console.log('✅ Courses page fully loaded');
+        });
+    </script>
+</body>
+</html>
+
+
+<!-- CODE ATTRIBUTION -->
+<!-- TITLE: Responsive Navigation Bar Example -->
+<!-- AUTHOR: W3Schools Online Web Tutorials -->
+<!-- DATE: Accessed on 31 October 2025 -->
+<!-- VERSION: Example available on W3Schools Responsive Navigation Bar Tutorial -->
+<!-- AVAILABLE: https://www.w3schools.com/howto/howto_js_topnav_responsive.asp -->
